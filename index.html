@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Timesheet Capture</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <div class="group">
+      <label>Start date:
+        <input id="startDate" type="date" />
+      </label>
+      <label>Days:
+        <input id="numDays" type="number" min="1" max="14" value="7" />
+      </label>
+      <button id="generate" class="btn primary">Generate Dates</button>
+    </div>
+
+    <div class="group">
+      <input id="personName" type="text" placeholder="Add person name…" />
+      <button id="addPerson" class="btn success">Add Person</button>
+    </div>
+
+    <div class="group">
+      <button id="exportCsv" class="btn">Export Excel</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="table-wrap">
+      <table id="sheet">
+        <thead id="thead">
+          <tr id="headerRow">
+            <th class="sticky name-col">Name</th>
+            <th class="sticky action-col">Action</th>
+            <!-- Date headers injected by JS -->
+            <th class="sticky delete-col">Delete</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <!-- Rows injected by JS -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="hint">
+    Tip: Click any cell to type. Data auto-saves in your browser.
+  </footer>
+
+  <!-- XLSX library for Excel export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  
+  <script src="script.js"></script>
+</body>
+</html>
